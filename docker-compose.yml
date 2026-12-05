@@ -1,0 +1,19 @@
+services:
+  solarconnect:
+    build: .
+    ports:
+      - "5001:5001"
+    environment:
+      - PORT=5001
+      - NODE_ENV=production
+      - JWT_SECRET=${JWT_SECRET:-change_me_in_production}
+      - FRONTEND_ORIGIN=${FRONTEND_ORIGIN:-http://localhost:5001}
+      - ENABLE_DEMO_MODE=${ENABLE_DEMO_MODE:-true}
+    volumes:
+      - solarconnect_data:/app/backend/data
+      - solarconnect_uploads:/app/backend/uploads
+    restart: unless-stopped
+
+volumes:
+  solarconnect_data:
+  solarconnect_uploads:
